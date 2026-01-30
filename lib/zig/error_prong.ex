@@ -9,7 +9,10 @@ defmodule Zig.ErrorProng do
         new_stacktrace =
           case __STACKTRACE__ do
             # this module is only created when the function is being marshalled.
-            [{_m, _f, a, _}, {m, f, _a, opts} | rest] ->
+            [first, second | rest]
+            when tuple_size(first) == 4 and tuple_size(second) == 4 ->
+              {_, _, a, _} = first
+              {m, f, _, opts} = second
               indentation = &["\n     ", List.duplicate("| ", &1)]
 
               # TODO: make sure line and file are assigned here.
