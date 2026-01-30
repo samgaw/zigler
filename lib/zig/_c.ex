@@ -18,7 +18,7 @@ defmodule Zig.C do
   @type t :: %__MODULE__{
           include_dirs: [String.t() | {:system, String.t()}],
           library_dirs: [String.t() | {:system, String.t()}],
-          link_lib: [String.t() | {:system, String.t()}],
+          link_lib: [String.t() | {:system, String.t()} | {:framework, String.t()}],
           link_libc: boolean,
           link_libcpp: boolean,
           src: [{String.t(), [String.t()]}]
@@ -53,6 +53,13 @@ defmodule Zig.C do
   rescue
     _ in ArgumentError ->
       Options.raise_with("system path must be iodata", path, context)
+  end
+
+  defp resolve_path({:framework, name}, context) do
+    {:framework, IO.iodata_to_binary(name)}
+  rescue
+    _ in ArgumentError ->
+      Options.raise_with("framework name must be iodata", name, context)
   end
 
   defp resolve_path({:priv, path}, context) do
