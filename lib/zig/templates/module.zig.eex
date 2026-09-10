@@ -7,6 +7,13 @@ const root = @This();
 const threads = beam.threads;
 const builtin = @import("builtin");
 
+// NIFs are loaded dynamically into BEAM after its scheduler threads exist.
+// Zig's alternate signal stack is large static TLS and cannot be allocated at
+// that point on glibc. BEAM owns signal handling, so it is unnecessary here.
+pub const std_options: @import("std").Options = .{
+    .signal_stack_size = null,
+};
+
 <%= for nif <- @nifs do %>
 <%= Nif.render_zig(nif) %>
 <% end %>
