@@ -405,7 +405,8 @@ defmodule Zig do
 
   - `include_dirs`: a path or list of paths to search for C header files.
   - `library_dirs`: a path or list of paths to search for C libraries.
-  - `link_lib`: a path or list of libraries to link against.
+  - `link_lib`: a path or list of libraries to link against. On macOS,
+    `{:framework, name}` links an Apple framework by name.
   - `rpaths`: a path or list of runtime library search paths to embed. Use
     `{:special, "$ORIGIN"}` for loader-relative paths such as bundled shared
     libraries placed next to the NIF.
@@ -431,12 +432,14 @@ defmodule Zig do
     with `./` it will be treated as a relative path to the current working directory.
   - `{:priv, path}` which is a relative path to the `priv` directory of `otp_app`.
   - `{:system, path}` which is an absolute path to the file.
+  - `{:framework, name}` which is the name of a macOS framework to link.
     > ### System paths {: .warning}
     >
     > You should not use `{:system, path}` if you expect someone else to be building
     > the code.
   """
-  @type c_path :: Path.t() | {:priv, Path.t()} | {:system, Path.t()}
+  @type c_path ::
+          Path.t() | {:priv, Path.t()} | {:system, Path.t()} | {:framework, String.t()}
 
   @typedoc """
   user options for individual nifs.

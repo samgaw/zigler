@@ -142,6 +142,9 @@ defmodule ZiglerTest.OptionsTest do
                  otp_app: :zigler,
                  c: [link_lib: ["my_dir", priv: "my_dir", system: "system"]]
                )
+
+      assert %{c: %{link_lib: [framework: "CoreFoundation"]}} =
+               make_module(otp_app: :zigler, c: [link_lib: {:framework, "CoreFoundation"}])
     end
 
     test "rpaths accepts paths and special loader-relative forms" do

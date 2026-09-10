@@ -621,6 +621,9 @@ defmodule Zig.Module do
         {:system, libname} ->
           "#{mode}.root_module.linkSystemLibrary(\"#{libname}\", .{});"
 
+        {:framework, name} ->
+          "#{mode}.root_module.linkFramework(\"#{name}\", .{});"
+
         path ->
           "#{mode}.root_module.addObjectFile(.{.cwd_relative = \"#{path}\"});"
       end)
